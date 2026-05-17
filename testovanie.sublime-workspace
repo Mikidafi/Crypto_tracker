@@ -1,0 +1,744 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"d",
+				"developer_names"
+			],
+			[
+				"cha",
+				"charisma"
+			],
+			[
+				"s",
+				"strength"
+			],
+			[
+				"dis",
+				"discount_price"
+			],
+			[
+				"ri",
+				"has_ride_share_app"
+			],
+			[
+				"ha",
+				"has_bike"
+			],
+			[
+				"kocka",
+				"kocka_6"
+			],
+			[
+				"kock",
+				"kocka_5"
+			],
+			[
+				"ko",
+				"kocka_4"
+			],
+			[
+				"koc",
+				"kocka_3"
+			],
+			[
+				"m",
+				"move"
+			],
+			[
+				"k",
+				"kruh_2_cislo"
+			],
+			[
+				"in",
+				"int"
+			],
+			[
+				"top",
+				"top_bottom1"
+			],
+			[
+				"to",
+				"top_bottom1"
+			],
+			[
+				"ci",
+				"circle_4"
+			],
+			[
+				"c",
+				"circle_4"
+			],
+			[
+				"ro",
+				"rok_narodenia"
+			],
+			[
+				"da",
+				"datetime"
+			],
+			[
+				"ra",
+				"randint"
+			]
+		]
+	},
+	"buffers":
+	[
+		{
+			"file": "appka.py",
+			"settings":
+			{
+				"buffer_size": 2420,
+				"encoding": "UTF-8",
+				"line_ending": "Unix",
+				"name": "import customtkinter as ctk"
+			},
+			"undo_stack":
+			[
+				[
+					3,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAdAkAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwvw"
+				]
+			]
+		},
+		{
+			"contents": "# import customtkinter as ctk\n\n\n# # Nastavenie vzhľadu\n# ctk.set_appearance_mode(\"dark\")\n# ctk.set_default_color_theme(\"blue\")\n\n\n# class ConfigApp(ctk.CTk):\n#     def __init__(self):\n#         super().__init__()\n\n#         self.title(\"User Configuration Manager\")\n#         self.geometry(\"500x450\")\n\n#         # Naša \"databáza\" v pamäti\n#         self.settings = {}\n\n#         # --- UI PRVKY ---\n#         self.label = ctk.CTkLabel(\n#             self, text=\"User Settings Manager\", font=(\"Arial\", 20, \"bold\")\n#         )\n#         self.label.pack(pady=20)\n\n#         # Vstupy pre Kľúč a Hodnotu\n#         self.key_entry = ctk.CTkEntry(\n#             self, placeholder_text=\"Názov (napr. theme)\", width=300\n#         )\n#         self.key_entry.pack(pady=10)\n\n#         self.val_entry = ctk.CTkEntry(\n#             self, placeholder_text=\"Hodnota (napr. dark)\", width=300\n#         )\n#         self.val_entry.pack(pady=10)\n\n#         # Tlačidlá\n#         self.btn_frame = ctk.CTkFrame(self, fg_color=\"transparent\")\n#         self.btn_frame.pack(pady=20)\n\n#         self.add_btn = ctk.CTkButton(\n#             self.btn_frame, text=\"Pridať\", command=self.gui_add, width=100\n#         )\n#         self.add_btn.grid(row=0, column=0, padx=5)\n\n#         self.view_btn = ctk.CTkButton(\n#             self.btn_frame, text=\"Zobraziť\", command=self.gui_view, width=100\n#         )\n#         self.view_btn.grid(row=0, column=1, padx=5)\n\n#         self.del_btn = ctk.CTkButton(\n#             self.btn_frame,\n#             text=\"Zmazať\",\n#             command=self.gui_delete,\n#             fg_color=\"red\",\n#             hover_color=\"#990000\",\n#             width=100,\n#         )\n#         self.del_btn.grid(row=0, column=2, padx=5)\n\n#         # Výstupná textová plocha\n#         self.output_text = ctk.CTkTextbox(self, width=400, height=150)\n#         self.output_text.pack(pady=10)\n\n#     # --- LOGIKA PREPOJENÁ S TVOJIMI FUNKCIAMI ---\n\n#     def gui_add(self):\n#         k = self.key_entry.get()\n#         v = self.val_entry.get()\n#         # Voláme tvoju pôvodnú funkciu (predpokladáme, že je v tom istom súbore)\n#         res = add_setting(self.settings, (k, v))\n#         self.update_display(res)\n\n#     def gui_view(self):\n#         res = view_settings(self.settings)\n#         self.update_display(res)\n\n#     def gui_delete(self):\n#         k = self.key_entry.get()\n#         res = delete_setting(self.settings, k)\n#         self.update_display(res)\n\n#     def update_display(self, message):\n#         self.output_text.delete(\"1.0\", \"end\")\n#         self.output_text.insert(\"1.0\", message)\n\n\n# if __name__ == \"__main__\":\n#     # Uisti sa, že tvoje funkcie (add_setting, atď.) sú definované nad týmto kódom\n#     app = ConfigApp()\n#     app.mainloop()\n\n\ndef add_setting(settings, key_value_pair):\n\n    key = key_value_pair[0].lower()\n    value = key_value_pair[1].lower()\n\n    if key in settings:\n        return (\n            f\"Setting '{key}' already exists! Cannot add a new setting with this name.\"\n        )\n\n    settings[key] = value\n\n    return f\"Setting '{key}' added with value '{value}' successfully!\"\n\n\ndef update_setting(settings, key_value_pair):\n\n    key = key_value_pair[0].lower()\n\n    value = key_value_pair[1].lower()\n\n    if key not in settings:\n        return f\"Setting '{key}' does not exist! Cannot update a non-existing setting.\"\n\n    settings[key] = value\n\n    return f\"Setting '{key}' updated to '{value}' successfully!\"\n\n\ndef delete_setting(settings, key_setting):\n\n    key = key_setting.lower()\n\n    if key in settings:\n        del settings[key]\n        return f\"Setting '{key}' deleted successfully!\"\n\n    return \"Setting not found!\"\n\n\ndef view_settings(settings):\n\n    if not settings:\n        return \"No settings available.\"\n\n    output = \"Current User Settings:\"\n\n    for key, value in settings.items():\n        output += f\"\\n{key.capitalize()}: {value}\"\n    return output + \"\\n\"\n\n\n# this was made for me to see app in action\ndef start_app():\n\n    moje_data = {}\n\n    while True:\n        print(\"\\n                    --- MY APP ---\")\n        print(\"\\n1. Add | 2. Update | 3. Delete | 4. View | 5. Quit\")\n        volba = input(\"Choose from the menu: \")\n\n        if volba == \"1\":\n            k = input(\"Enter setting: \")\n            v = input(\"Enter value: \")\n\n            print(add_setting(moje_data, (k, v)))\n\n        elif volba == \"2\":\n            k = input(\"Enter setting: \")\n            v = input(\"Enter value: \")\n\n            print(update_setting(moje_data, (k, v)))\n\n        elif volba == \"3\":\n            k = input(\"Enter setting: \")\n\n            print(delete_setting(moje_data, (k)))\n\n        elif volba == \"4\":\n            print(view_settings(moje_data))\n\n        elif volba == \"5\":\n            print(\"Bye!\")\n            break\n\n\n# if __name__ == \"__main__\":\n#     start_app()\n",
+			"file": "config_manager/user_config_man.py",
+			"file_size": 4833,
+			"file_write_time": 134191227980735797,
+			"redo_stack":
+			[
+				[
+					56,
+					1,
+					"left_delete",
+					null,
+					"AwAAAFsLAAAAAAAAXAsAAAAAAAAAAAAAXAsAAAAAAABdCwAAAAAAAAAAAABdCwAAAAAAAF4LAAAAAAAAAAAAAA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABbCwAAAAAAAFsLAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					55,
+					1,
+					"insert",
+					{
+						"characters": "deb"
+					},
+					"AwAAAF0LAAAAAAAAXQsAAAAAAAABAAAAYlwLAAAAAAAAXAsAAAAAAAABAAAAZVsLAAAAAAAAWwsAAAAAAAABAAAAZA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAABeCwAAAAAAAF4LAAAAAAAAAAAAAAAA8L8"
+				],
+				[
+					98,
+					1,
+					"toggle_comment",
+					{
+						"block": false
+					},
+					"AgAAAJkSAAAAAAAAmxIAAAAAAAAAAAAAthIAAAAAAAC4EgAAAAAAAAAAAAA",
+					"AgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAADtEAAAAAAAAO0QAAAAAAAAAAAAAAAA8L8"
+				]
+			],
+			"settings":
+			{
+				"buffer_size": 4808,
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+				[
+					2,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AgAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					3,
+					2,
+					"left_delete",
+					null,
+					"AgAAAAEAAAAAAAAAAQAAAAAAAAABAAAACgAAAAAAAAAAAAAAAAAAAAABAAAACg",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAIAAAAAAAAAAgAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					4,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AgAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					5,
+					1,
+					"left_delete",
+					null,
+					"AQAAAAEAAAAAAAAAAQAAAAAAAAABAAAACg",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAIAAAAAAAAAAgAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					6,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AgAAAAEAAAAAAAAAAgAAAAAAAAAAAAAAAgAAAAAAAAADAAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					8,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAdAkAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					23,
+					1,
+					"lsp_apply_document_edit",
+					{
+						"changes":
+						[
+							{
+								"newText": "\nclass ConfigApp(ctk.CTk):\n    def __init__(self):\n        super().__init__()\n\n        self.title(\"User Configuration Manager\")\n        self.geometry(\"500x450\")\n\n        # Naša \"databáza\" v pamäti\n        self.settings = {}\n\n        # --- UI PRVKY ---\n        self.label = ctk.CTkLabel(\n            self, text=\"User Settings Manager\", font=(\"Arial\", 20, \"bold\")\n        )\n        self.label.pack(pady=20)\n\n        # Vstupy pre Kľúč a Hodnotu\n        self.key_entry = ctk.CTkEntry(\n            self, placeholder_text=\"Názov (napr. theme)\", width=300\n        )\n        self.key_entry.pack(pady=10)\n\n        self.val_entry = ctk.CTkEntry(\n            self, placeholder_text=\"Hodnota (napr. dark)\", width=300\n        )\n        self.val_entry.pack(pady=10)\n\n        # Tlačidlá\n        self.btn_frame = ctk.CTkFrame(self, fg_color=\"transparent\")\n        self.btn_frame.pack(pady=20)\n\n        self.add_btn = ctk.CTkButton(\n            self.btn_frame, text=\"Pridať\", command=self.gui_add, width=100\n        )\n        self.add_btn.grid(row=0, column=0, padx=5)\n\n        self.view_btn = ctk.CTkButton(\n            self.btn_frame, text=\"Zobraziť\", command=self.gui_view, width=100\n        )\n        self.view_btn.grid(row=0, column=1, padx=5)\n\n        self.del_btn = ctk.CTkButton(\n            self.btn_frame,\n            text=\"Zmazať\",\n            command=self.gui_delete,\n            fg_color=\"red\",\n            hover_color=\"#990000\",\n            width=100,\n        )\n        self.del_btn.grid(row=0, column=2, padx=5)\n\n        # Výstupná textová plocha\n        self.output_text = ctk.CTkTextbox(self, width=400, height=150)\n        self.output_text.pack(pady=10)\n\n    # --- LOGIKA PREPOJENÁ S TVOJIMI FUNKCIAMI ---\n\n    def gui_add(self):\n        k = self.key_entry.get()\n        v = self.val_entry.get()\n        # Voláme tvoju pôvodnú funkciu (predpokladáme, že je v tom istom súbore)\n        res = add_setting(self.settings, (k, v))\n        self.update_display(res)\n\n    def gui_view(self):\n        res = view_settings(self.settings)\n        self.update_display(res)\n\n    def gui_delete(self):\n        k = self.key_entry.get()\n        res = delete_setting(self.settings, k)\n        self.update_display(res)\n\n    def update_display(self, message):\n        self.output_text.delete(\"1.0\", \"end\")\n        self.output_text.insert(\"1.0\", message)\n\n\nif __name__ == \"__main__\":\n    # Uisti sa, že tvoje funkcie (add_setting, atď.) sú definované nad týmto kódom\n    app = ConfigApp()\n    app.mainloop()\n",
+								"range":
+								{
+									"end":
+									{
+										"character": 0,
+										"line": 71
+									},
+									"start":
+									{
+										"character": 0,
+										"line": 6
+									}
+								}
+							}
+						],
+						"label": "Format File",
+						"process_placeholders": false,
+						"required_view_version": null
+					},
+					"AQAAAHcAAAAAAAAALwoAAAAAAAAaCQAAY2xhc3MgQ29uZmlnQXBwKGN0ay5DVGspOgogICAgZGVmIF9faW5pdF9fKHNlbGYpOgogICAgICAgIHN1cGVyKCkuX19pbml0X18oKQoKICAgICAgICBzZWxmLnRpdGxlKCJVc2VyIENvbmZpZ3VyYXRpb24gTWFuYWdlciIpCiAgICAgICAgc2VsZi5nZW9tZXRyeSgiNTAweDQ1MCIpCiAgICAgICAgCiAgICAgICAgIyBOYcWhYSAiZGF0YWLDoXphIiB2IHBhbcOkdGkKICAgICAgICBzZWxmLnNldHRpbmdzID0ge30KCiAgICAgICAgIyAtLS0gVUkgUFJWS1kgLS0tCiAgICAgICAgc2VsZi5sYWJlbCA9IGN0ay5DVGtMYWJlbChzZWxmLCB0ZXh0PSJVc2VyIFNldHRpbmdzIE1hbmFnZXIiLCBmb250PSgiQXJpYWwiLCAyMCwgImJvbGQiKSkKICAgICAgICBzZWxmLmxhYmVsLnBhY2socGFkeT0yMCkKCiAgICAgICAgIyBWc3R1cHkgcHJlIEvEvsO6xI0gYSBIb2Rub3R1CiAgICAgICAgc2VsZi5rZXlfZW50cnkgPSBjdGsuQ1RrRW50cnkoc2VsZiwgcGxhY2Vob2xkZXJfdGV4dD0iTsOhem92IChuYXByLiB0aGVtZSkiLCB3aWR0aD0zMDApCiAgICAgICAgc2VsZi5rZXlfZW50cnkucGFjayhwYWR5PTEwKQoKICAgICAgICBzZWxmLnZhbF9lbnRyeSA9IGN0ay5DVGtFbnRyeShzZWxmLCBwbGFjZWhvbGRlcl90ZXh0PSJIb2Rub3RhIChuYXByLiBkYXJrKSIsIHdpZHRoPTMwMCkKICAgICAgICBzZWxmLnZhbF9lbnRyeS5wYWNrKHBhZHk9MTApCgogICAgICAgICMgVGxhxI1pZGzDoQogICAgICAgIHNlbGYuYnRuX2ZyYW1lID0gY3RrLkNUa0ZyYW1lKHNlbGYsIGZnX2NvbG9yPSJ0cmFuc3BhcmVudCIpCiAgICAgICAgc2VsZi5idG5fZnJhbWUucGFjayhwYWR5PTIwKQoKICAgICAgICBzZWxmLmFkZF9idG4gPSBjdGsuQ1RrQnV0dG9uKHNlbGYuYnRuX2ZyYW1lLCB0ZXh0PSJQcmlkYcWlIiwgY29tbWFuZD1zZWxmLmd1aV9hZGQsIHdpZHRoPTEwMCkKICAgICAgICBzZWxmLmFkZF9idG4uZ3JpZChyb3c9MCwgY29sdW1uPTAsIHBhZHg9NSkKCiAgICAgICAgc2VsZi52aWV3X2J0biA9IGN0ay5DVGtCdXR0b24oc2VsZi5idG5fZnJhbWUsIHRleHQ9IlpvYnJhemnFpSIsIGNvbW1hbmQ9c2VsZi5ndWlfdmlldywgd2lkdGg9MTAwKQogICAgICAgIHNlbGYudmlld19idG4uZ3JpZChyb3c9MCwgY29sdW1uPTEsIHBhZHg9NSkKCiAgICAgICAgc2VsZi5kZWxfYnRuID0gY3RrLkNUa0J1dHRvbihzZWxmLmJ0bl9mcmFtZSwgdGV4dD0iWm1hemHFpSIsIGNvbW1hbmQ9c2VsZi5ndWlfZGVsZXRlLCBmZ19jb2xvcj0icmVkIiwgaG92ZXJfY29sb3I9IiM5OTAwMDAiLCB3aWR0aD0xMDApCiAgICAgICAgc2VsZi5kZWxfYnRuLmdyaWQocm93PTAsIGNvbHVtbj0yLCBwYWR4PTUpCgogICAgICAgICMgVsO9c3R1cG7DoSB0ZXh0b3bDoSBwbG9jaGEKICAgICAgICBzZWxmLm91dHB1dF90ZXh0ID0gY3RrLkNUa1RleHRib3goc2VsZiwgd2lkdGg9NDAwLCBoZWlnaHQ9MTUwKQogICAgICAgIHNlbGYub3V0cHV0X3RleHQucGFjayhwYWR5PTEwKQoKICAgICMgLS0tIExPR0lLQSBQUkVQT0pFTsOBIFMgVFZPSklNSSBGVU5LQ0lBTUkgLS0tCgogICAgZGVmIGd1aV9hZGQoc2VsZik6CiAgICAgICAgayA9IHNlbGYua2V5X2VudHJ5LmdldCgpCiAgICAgICAgdiA9IHNlbGYudmFsX2VudHJ5LmdldCgpCiAgICAgICAgIyBWb2zDoW1lIHR2b2p1IHDDtHZvZG7DuiBmdW5rY2l1IChwcmVkcG9rbGFkw6FtZSwgxb5lIGplIHYgdG9tIGlzdG9tIHPDumJvcmUpCiAgICAgICAgcmVzID0gYWRkX3NldHRpbmcoc2VsZi5zZXR0aW5ncywgKGssIHYpKQogICAgICAgIHNlbGYudXBkYXRlX2Rpc3BsYXkocmVzKQoKICAgIGRlZiBndWlfdmlldyhzZWxmKToKICAgICAgICByZXMgPSB2aWV3X3NldHRpbmdzKHNlbGYuc2V0dGluZ3MpCiAgICAgICAgc2VsZi51cGRhdGVfZGlzcGxheShyZXMpCgogICAgZGVmIGd1aV9kZWxldGUoc2VsZik6CiAgICAgICAgayA9IHNlbGYua2V5X2VudHJ5LmdldCgpCiAgICAgICAgcmVzID0gZGVsZXRlX3NldHRpbmcoc2VsZi5zZXR0aW5ncywgaykKICAgICAgICBzZWxmLnVwZGF0ZV9kaXNwbGF5KHJlcykKCiAgICBkZWYgdXBkYXRlX2Rpc3BsYXkoc2VsZiwgbWVzc2FnZSk6CiAgICAgICAgc2VsZi5vdXRwdXRfdGV4dC5kZWxldGUoIjEuMCIsICJlbmQiKQogICAgICAgIHNlbGYub3V0cHV0X3RleHQuaW5zZXJ0KCIxLjAiLCBtZXNzYWdlKQoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgICMgVWlzdGkgc2EsIMW+ZSB0dm9qZSBmdW5rY2llIChhZGRfc2V0dGluZywgYXTEjy4pIHPDuiBkZWZpbm92YW7DqSBuYWQgdMO9bXRvIGvDs2RvbQogICAgYXBwID0gQ29uZmlnQXBwKCkKICAgIGFwcC5tYWlubG9vcCgpCgo",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					28,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAABsAAAAAAAAAHAAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAABsAAAAAAAAAGwAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					29,
+					1,
+					"insert",
+					{
+						"characters": "import"
+					},
+					"BgAAABwAAAAAAAAAHQAAAAAAAAAAAAAAHQAAAAAAAAAeAAAAAAAAAAAAAAAeAAAAAAAAAB8AAAAAAAAAAAAAAB8AAAAAAAAAIAAAAAAAAAAAAAAAIAAAAAAAAAAhAAAAAAAAAAAAAAAhAAAAAAAAACIAAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAABwAAAAAAAAAHAAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					30,
+					1,
+					"insert",
+					{
+						"characters": " math"
+					},
+					"BQAAACIAAAAAAAAAIwAAAAAAAAAAAAAAIwAAAAAAAAAkAAAAAAAAAAAAAAAkAAAAAAAAACUAAAAAAAAAAAAAACUAAAAAAAAAJgAAAAAAAAAAAAAAJgAAAAAAAAAnAAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAACIAAAAAAAAAIgAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					31,
+					1,
+					"insert",
+					{
+						"characters": " "
+					},
+					"AQAAACcAAAAAAAAAKAAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAACcAAAAAAAAAJwAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					32,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AQAAACgAAAAAAAAAKQAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAACgAAAAAAAAAKAAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					37,
+					1,
+					"left_delete",
+					null,
+					"AQAAAA0AAAAAAAAADQAAAAAAAAABAAAAdA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAA4AAAAAAAAADgAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					38,
+					1,
+					"insert",
+					{
+						"characters": "T"
+					},
+					"AQAAAA0AAAAAAAAADgAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAA0AAAAAAAAADQAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					39,
+					1,
+					"left_delete",
+					null,
+					"AQAAAA0AAAAAAAAADQAAAAAAAAABAAAAVA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAA4AAAAAAAAADgAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					40,
+					1,
+					"insert",
+					{
+						"characters": "t"
+					},
+					"AQAAAA0AAAAAAAAADgAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAA0AAAAAAAAADQAAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					44,
+					2,
+					"left_delete",
+					null,
+					"AgAAABwAAAAAAAAAHAAAAAAAAAAMAAAAaW1wb3J0IG1hdGggGwAAAAAAAAAbAAAAAAAAAAEAAAAK",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAACgAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAA"
+				],
+				[
+					82,
+					1,
+					"toggle_comment",
+					{
+						"block": false
+					},
+					"AgAAACoSAAAAAAAALBIAAAAAAAAAAAAADxIAAAAAAAAREgAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAA8SAAAAAAAAOhIAAAAAAAAAAAAAAADwvw"
+				],
+				[
+					93,
+					1,
+					"toggle_comment",
+					{
+						"block": false
+					},
+					"RQAAAB0KAAAAAAAAHwoAAAAAAAAAAAAABwoAAAAAAAAJCgAAAAAAAAAAAAC0CQAAAAAAALYJAAAAAAAAAAAAAJkJAAAAAAAAmwkAAAAAAAAAAAAAZwkAAAAAAABpCQAAAAAAAAAAAAA5CQAAAAAAADsJAAAAAAAAAAAAABIJAAAAAAAAFAkAAAAAAAAAAAAA8AgAAAAAAADyCAAAAAAAAAAAAADBCAAAAAAAAMMIAAAAAAAAAAAAAKAIAAAAAAAAoggAAAAAAAAAAAAAhggAAAAAAACICAAAAAAAAAAAAABkCAAAAAAAAGYIAAAAAAAAAAAAADkIAAAAAAAAOwgAAAAAAAAAAAAAIQgAAAAAAAAjCAAAAAAAAAAAAAD/BwAAAAAAAAEIAAAAAAAAAAAAAM4HAAAAAAAA0AcAAAAAAAAAAAAAfQcAAAAAAAB/BwAAAAAAAAAAAABcBwAAAAAAAF4HAAAAAAAAAAAAADsHAAAAAAAAPQcAAAAAAAAAAAAAJAcAAAAAAAAmBwAAAAAAAAAAAADwBgAAAAAAAPIGAAAAAAAAAAAAAMgGAAAAAAAAygYAAAAAAAAAAAAAgQYAAAAAAACDBgAAAAAAAAAAAABfBgAAAAAAAGEGAAAAAAAAAAAAACsGAAAAAAAALQYAAAAAAAAAAAAAIQYAAAAAAAAjBgAAAAAAAAAAAAAKBgAAAAAAAAwGAAAAAAAAAAAAAOcFAAAAAAAA6QUAAAAAAAAAAAAAywUAAAAAAADNBQAAAAAAAAAAAACmBQAAAAAAAKgFAAAAAAAAAAAAAIsFAAAAAAAAjQUAAAAAAAAAAAAAbwUAAAAAAABxBQAAAAAAAAAAAABJBQAAAAAAAEsFAAAAAAAAAAAAABQFAAAAAAAAFgUAAAAAAAAAAAAACgUAAAAAAAAMBQAAAAAAAAAAAAC8BAAAAAAAAL4EAAAAAAAAAAAAAJUEAAAAAAAAlwQAAAAAAAAAAAAAYQQAAAAAAABjBAAAAAAAAAAAAABXBAAAAAAAAFkEAAAAAAAAAAAAAAwEAAAAAAAADgQAAAAAAAAAAAAA5gMAAAAAAADoAwAAAAAAAAAAAADAAwAAAAAAAMIDAAAAAAAAAAAAAHwDAAAAAAAAfgMAAAAAAAAAAAAAaQMAAAAAAABrAwAAAAAAAAAAAABDAwAAAAAAAEUDAAAAAAAAAAAAADkDAAAAAAAAOwMAAAAAAAAAAAAA9AIAAAAAAAD2AgAAAAAAAAAAAADNAgAAAAAAAM8CAAAAAAAAAAAAAKcCAAAAAAAAqQIAAAAAAAAAAAAAnQIAAAAAAACfAgAAAAAAAAAAAABZAgAAAAAAAFsCAAAAAAAAAAAAADICAAAAAAAANAIAAAAAAAAAAAAADgIAAAAAAAAQAgAAAAAAAAAAAADsAQAAAAAAAO4BAAAAAAAAAAAAAOIBAAAAAAAA5AEAAAAAAAAAAAAAlwEAAAAAAACZAQAAAAAAAAAAAAB0AQAAAAAAAHYBAAAAAAAAAAAAAFkBAAAAAAAAWwEAAAAAAAAAAAAAPQEAAAAAAAA/AQAAAAAAAAAAAAAaAQAAAAAAABwBAAAAAAAAAAAAAPgAAAAAAAAA+gAAAAAAAAAAAAAAxwAAAAAAAADJAAAAAAAAAAAAAACrAAAAAAAAAK0AAAAAAAAAAAAAAJMAAAAAAAAAlQAAAAAAAAAAAAAAeQAAAAAAAAB7AAAAAAAAAAAAAABTAAAAAAAAAFUAAAAAAAAAAAAAADMAAAAAAAAANQAAAAAAAAAAAAAAHgAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA",
+					"AwAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/AAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8L8AAAAAAQAAAAAAAAAAAAAAMAoAAAAAAAAAAAAAAAAAAA"
+				]
+			]
+		},
+		{
+			"file": "testovanie.sublime-project",
+			"settings":
+			{
+				"buffer_size": 58,
+				"line_ending": "Unix"
+			},
+			"undo_stack":
+			[
+			]
+		}
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"de",
+				"Debugger: Open"
+			],
+			[
+				"lis",
+				"Package Control: List Packages"
+			],
+			[
+				"debuggrt ins",
+				"Debugger: Install Adapters"
+			],
+			[
+				"deb",
+				"Debugger: Open"
+			],
+			[
+				"inst",
+				"Package Control: Install Package"
+			],
+			[
+				"lsp res",
+				"LSP: Restart Server"
+			]
+		],
+		"width": 0.0
+	},
+	"console":
+	{
+		"height": 218.0,
+		"history":
+		[
+			"ls",
+			"pwd",
+			"touch program.py"
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"file_history":
+	[
+		"/Users/michal/Python_kurz/testovanie.sublime-project",
+		"/Users/michal/Desktop/Python_kurz/playground/user_config_man.py",
+		"/Users/michal/Desktop/Python_kurz/playground/mastermind/mastermind.py",
+		"/Users/michal/Python_kurz/rpg_character_project/rpg_character.py",
+		"/Users/michal/Python_kurz/playground/cvicenie_s_cyklami.py",
+		"/Users/michal/Python_kurz/caesar.py",
+		"/Users/michal/Python_kurz/apply_discount/apply_discount.py",
+		"/Users/michal/Python_kurz/Apply_discount.py",
+		"/Users/michal/Python_kurz/weather_app/weather_app.py",
+		"/Users/michal/Python_kurz/playground/cvicenie04.py",
+		"/Users/michal/Python_kurz/playground/logicke_op.py",
+		"/Users/michal/Python_kurz/playground/uloha_olymp.py",
+		"/Users/michal/Python_kurz/playground/uloha_kruhy.py",
+		"/Users/michal/Python_kurz/playground/program.py",
+		"/test.py"
+	],
+	"find":
+	{
+		"height": 29.0
+	},
+	"find_in_files":
+	{
+		"height": 98.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"scrollbar_highlights": true,
+		"show_context": true,
+		"use_buffer2": true,
+		"use_gitignore": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+				{
+					"buffer": 0,
+					"file": "appka.py",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2420,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								508,
+								508
+							]
+						],
+						"settings":
+						{
+							"auto_complete_triggers":
+							[
+								{
+									"characters": "<",
+									"selector": "text.html, text.xml"
+								},
+								{
+									"rhs_empty": true,
+									"selector": "punctuation.accessor"
+								},
+								{
+									"characters": ".[\"'",
+									"selector": "meta.tag, source - comment - string.quoted.double.block - string.quoted.single.block - string.unquoted.heredoc",
+									"server": "LSP-pyright"
+								}
+							],
+							"auto_name": "import customtkinter as ctk",
+							"lsp_active": true,
+							"lsp_uri": "file:///Users/michal/Python_kurz/appka.py",
+							"show_definitions": false,
+							"syntax": "Packages/Python/Python.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "config_manager/user_config_man.py",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 4808,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								4761,
+								4808
+							]
+						],
+						"settings":
+						{
+							"auto_complete_triggers":
+							[
+								{
+									"characters": "<",
+									"selector": "text.html, text.xml"
+								},
+								{
+									"rhs_empty": true,
+									"selector": "punctuation.accessor"
+								},
+								{
+									"characters": ".[\"'",
+									"selector": "meta.tag, source - comment - string.quoted.double.block - string.quoted.single.block - string.unquoted.heredoc",
+									"server": "LSP-pyright"
+								}
+							],
+							"lsp_active": true,
+							"lsp_uri": "file:///Users/michal/Python_kurz/config_manager/user_config_man.py",
+							"show_definitions": false,
+							"syntax": "Packages/Python/Python.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 2682.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "testovanie.sublime-project",
+					"selected": true,
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 58,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								58,
+								58
+							]
+						],
+						"settings":
+						{
+							"lsp_uri": "file:///Users/michal/Python_kurz/testovanie.sublime-project",
+							"syntax": "Packages/JSON/JSON.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"stack_multiselect": false,
+					"type": "text"
+				}
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 29.0
+	},
+	"input":
+	{
+		"height": 0.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.Debugger":
+	{
+		"height": 282.0,
+		"history":
+		[
+		]
+	},
+	"output.Debugger Console":
+	{
+		"height": 282.0,
+		"history":
+		[
+		]
+	},
+	"output.LSP Log Panel":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"output.SublimeLinter":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"output.diagnostics":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"output.find_results":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"output.mdpopups":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"pinned_build_system": "",
+	"project": "testovanie.sublime-project",
+	"replace":
+	{
+		"height": 54.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+		"lsp_show_inlay_hints": false
+	},
+	"show_minimap": true,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 150.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}
